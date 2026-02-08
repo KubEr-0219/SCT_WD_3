@@ -1,0 +1,450 @@
+/* ========================= */
+/* BASE + BACKGROUND */
+/* ========================= */
+
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.18), transparent 40%),
+    radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.12), transparent 40%),
+    linear-gradient(180deg, #0d0d0d, #111111);
+
+  font-family: "Inter", sans-serif;
+  color: #ffffff;
+}
+
+/* ========================= */
+/* CONTAINER */
+/* ========================= */
+
+.quiz-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;   /* ⬅ stop vertical centering */
+  justify-content: center;
+  padding-top: 120px;        /* ⬅ space for header */
+  box-sizing: border-box;
+}
+
+/* ========================= */
+/* HEADER */
+/* ========================= */
+
+.quiz-header {
+  position: absolute;
+  top: 40px;
+  text-align: center;
+}
+
+.quiz-title {
+  font-family: "Press Start 2P", monospace;
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.quiz-tagline {
+  font-family: "Press Start 2P", monospace;
+  font-size: 11px;
+  opacity: 0.65;
+}
+
+/* ========================= */
+/* GLASS CARD */
+/* ========================= */
+
+.glass-card {
+  width: 420px;
+  padding: 34px;
+  border-radius: 22px;
+
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(26px) saturate(160%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+
+  text-align: center;
+  position: relative;
+}
+
+/* ========================= */
+/* FADE TRANSITIONS */
+/* ========================= */
+
+.fade-in {
+  animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.fade-out {
+  animation: fadeOut 0.35s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+
+/* ========================= */
+/* QUESTION */
+/* ========================= */
+
+.question-count {
+  font-size: 13px;
+  opacity: 0.6;
+  margin-bottom: 12px;
+}
+
+.question-type {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+
+  background: rgba(255, 255, 255, 0.4);
+  color: #111;
+}
+
+.question-text {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 26px;
+}
+
+/* ========================= */
+/* OPTIONS */
+/* ========================= */
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.option-btn {
+  position: relative;
+  padding: 14px 16px 14px 40px;
+  border-radius: 16px;
+
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+
+  color: #111;
+  font-size: 15px;
+  cursor: pointer;
+
+  backdrop-filter: blur(12px);
+}
+
+.option-btn:hover {
+  background: rgba(255, 255, 255, 0.6);
+  transform: translateY(-3px);
+}
+
+.option-btn.selected {
+  background: rgba(255, 255, 255, 0.85);
+  font-weight: 600;
+}
+
+/* Checkmark */
+.checkmark {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* ========================= */
+/* TEXT INPUT */
+/* ========================= */
+
+/* ========================= */
+/* TEXT INPUT (FILL BLANK) */
+/* ========================= */
+
+.text-input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+
+  background: rgba(255, 255, 255, 0.85);
+  border: none;
+
+  font-size: 15px;
+  color: #111;
+  text-align: center;
+
+  outline: none;
+
+  box-sizing: border-box;
+
+  transition:
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.text-input:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+.fill-hint {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-bottom: 8px;
+}
+
+/* ========================= */
+/* BUTTON */
+/* ========================= */
+
+.next-btn {
+  margin-top: 26px;
+  padding: 14px;
+  width: 100%;
+
+  border-radius: 16px;
+  border: none;
+
+  background: #111;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.next-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ========================= */
+/* RESULT PAGE – CLEAN FIX */
+/* ========================= */
+
+.result-card {
+  max-height: 540px;
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+}
+
+/* Header stays fixed */
+.result-header {
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.result-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.result-score {
+  font-size: 15px;
+  opacity: 0.85;
+}
+
+/* Scrollable review area */
+.result-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 6px;
+  margin-bottom: 16px;
+}
+
+/* Scrollbar */
+.result-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.result-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+}
+
+/* Each question card */
+.result-item {
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.result-item.correct {
+  border-left: 4px solid #4caf50;
+}
+
+.result-item.wrong {
+  border-left: 4px solid #f44336;
+}
+
+/* Question row */
+.result-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.result-question {
+  font-weight: 600;
+}
+
+.result-icon {
+  font-size: 14px;
+}
+
+/* Answer rows */
+.result-line {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.label {
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+/* Empty state */
+.result-empty {
+  text-align: center;
+  opacity: 0.6;
+  margin-top: 40px;
+}
+
+/* ========================= */
+/* RESULT BUTTON – POLISH */
+/* ========================= */
+
+.result-card .restart-btn {
+  background: rgba(255, 255, 255, 0.85);
+  color: #111;
+  font-weight: 600;
+  border-radius: 14px;
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.result-card .restart-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+}
+
+.result-accuracy {
+  font-size: 14px;
+  margin-top: 6px;
+  opacity: 0.85;
+}
+
+.restart-btn {
+  margin-top: 28px;
+  padding: 16px 20px;
+  width: 100%;
+
+  border-radius: 18px;
+  border: none;
+
+  background: #111;
+  color: #fff;
+
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.restart-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
+}
+
+/* TIMER */
+.question-timer {
+  font-size: 13px;
+  opacity: 0.7;
+  margin-bottom: 10px;
+}
+
+/* SCORE BADGE */
+.score-badge {
+  margin-top: 10px;
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.badge-expert {
+  background: #00c853;
+  color: #fff;
+}
+
+.badge-intermediate {
+  background: #ffb300;
+  color: #111;
+}
+
+.badge-beginner {
+  background: #d50000;
+  color: #fff;
+}
+
+/* ========================= */
+/* RESULT BADGE SPACING FIX */
+/* ========================= */
+
+.result-badges {
+  margin-top: 18px;      /* space from accuracy text */
+  margin-bottom: 22px;   /* space before result cards */
+  display: flex;
+  justify-content: center;
+}
